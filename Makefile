@@ -1,4 +1,4 @@
-.PHONY: db-init db-reset db-shell db-stop db-clean build run test clean go-init go-build go-run go-test go-shell
+.PHONY: db-init db-reset db-shell db-list db-stop db-clean build run test clean go-init go-build go-run go-test go-shell
 
 # コンテナ起動とボリューム作成
 db-init:
@@ -17,6 +17,10 @@ db-reset:
 # 対話型シェル
 db-shell:
 	docker-compose exec sqlite sqlite3 /database/app.db
+
+# planテーブル一覧取得
+db-list:
+	docker-compose exec sqlite sqlite3 /database/app.db "SELECT * FROM plan;"
 
 # コンテナ停止
 db-stop:
